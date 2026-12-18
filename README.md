@@ -12,6 +12,11 @@ From a CSV quoting utility to a runnable local web application with historical e
 
 [![Actual browser screenshot of the synthetic project dashboard](application-showcase-projects.webp)](APPLICATION-SHOWCASE.md)
 
+## What we learned
+
+- [Key findings — 16 GB baseline](FINDINGS.md): retrieval versus agent reliability, cache reuse, persistent guidance, reasoning efficiency, and independently verified delivery.
+- [Next experiments](NEXT-EXPERIMENTS.md): controlled 16 GB/32 GB comparisons, cache reuse, power measurements, recovery, and guidance ablations.
+
 ## Browse the research source
 
 - [Complete research tree](research/)
