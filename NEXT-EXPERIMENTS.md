@@ -34,6 +34,6 @@ Only after single-agent reliability is characterized, evaluate local and cloud a
 
 ## Release gates
 
-Original owned research material has an MIT license in the staging repository. Confirm upstream rights and engine/model provenance, review new evidence for private data, and secure explicit approval before changing repository visibility. Keep third-party engine binaries, weights and trained profiles excluded unless authorized. Exact inference reproduction, comparative hardware results, energy measurements and complete browser validation are still outstanding.
+Original owned research material has an MIT license. Public publication of the reviewed research was authorized by the researcher on December 18, 2026. The local artifact fingerprints are recorded in [ARTIFACT-PROVENANCE.json](ARTIFACT-PROVENANCE.json); exact upstream build/model conversion provenance remains unverified. Review new evidence for private data and verify upstream redistribution rights before adding third-party assets. Keep third-party engine binaries, weights and trained profiles excluded unless authorized. Exact inference reproduction, comparative hardware results, energy measurements and complete browser validation are still outstanding.
 
 See [findings](FINDINGS.md), [original roadmap](research/ROADMAP.md), and [publication notes](PUBLICATION-NOTES.md).

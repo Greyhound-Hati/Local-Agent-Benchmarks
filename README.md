@@ -1,6 +1,6 @@
 # Local Agent Benchmarks
 
-Private research staging — 16 GB baseline, December 2026.
+Open research — 16 GB baseline, December 2026.
 
 A collaborative experiment led by Jesse Walden, using a local AI agent to study long-context retrieval, sustained tool use, session recovery, and independently graded software development on consumer hardware. ChatGPT assisted with experiment design, validation, analysis and publication preparation; OpenMono with the local Qwen model performed the application development tasks.
 
@@ -28,15 +28,18 @@ From a CSV quoting utility to a runnable local web application with historical e
 - [Operating instructions](research/application/OPENMONO.md)
 - [Publication and licensing notes](PUBLICATION-NOTES.md)
 
-## Reviewed release candidate
+## Frozen 16 GB baseline
 
 [Download PUB02 (ZIP)](Local-Agent-Benchmarks-PUB02-review.zip) — the complete 182-file research package, including source code, benchmark inputs and outputs, grader scripts, reproducibility instructions, operating instructions, and SHA256 manifest.
+
+[Versioned baseline prerelease](https://github.com/RevibedSolutionsLLC/Local-Agent-Benchmarks/releases/tag/v0.1.0-16gb-baseline) — original snapshot preserved; the main branch adds documentation and the CT replay companion.
 
 ZIP SHA256: `16acc26fe171e7941debad1bf081142d5e3dde4177aced5714e49ae45246403f`
 
 ## Read the research
 
 - [Hardware and software](HARDWARE.md)
+- [Exact workstation artifact fingerprints](ARTIFACT-PROVENANCE.json)
 - [Results](RESULTS.md)
 - [Limitations](LIMITATIONS.md)
 - [Independent publication review](RELEASE-REVIEW.md)
@@ -53,6 +56,5 @@ The tests exercise separate workloads; these figures are not simultaneous. Resul
 
 ## Release status
 
-This private staging repository preserves the reviewed archive and its complete browsable source tree. The original research code and documentation are licensed under [MIT](LICENSE), limited to material the researcher has rights to license. See [publication and licensing notes](PUBLICATION-NOTES.md) for upstream attribution and scope. Before public release, record available engine/model identifiers and obtain approval to change visibility. The trained profile, third-party binaries and model weights remain excluded. Exact inference reproduction is partial. Full browser validation and future 32 GB, controlled cache-reuse and power comparisons remain outstanding.
+This research repository preserves the reviewed archive and its complete browsable source tree. The original research code and documentation are licensed under [MIT](LICENSE), limited to material the researcher has rights to license. See [publication and licensing notes](PUBLICATION-NOTES.md) for upstream attribution and scope. The researcher supplied SHA-256 fingerprints for the engine executable, model pack and trained profile after the benchmark runs. The original artifact bytes, third-party binaries and model weights remain excluded. Exact inference reproduction is partial: source/build provenance and original harness gaps remain documented. Full browser validation and future 32 GB, controlled cache-reuse and power comparisons remain outstanding.
 
-The existing business website repository is separate.

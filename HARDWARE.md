@@ -24,7 +24,7 @@ Software identifiers and evidence:
 The optimized 256K template sets spec 8, DFlash2, NVFP4 KV, prefill 8192,
 KV-resident 16384, 512 MiB VRAM reserve, direct PLE I/O and a trained expert
 profile. The profile is intentionally excluded pending redistribution review.
-Exact model and engine hashes and profile provenance are not supplied in this archive.
+The frozen archive does not contain exact model and engine hashes or profile provenance. The later workstation-reported SHA-256 fingerprints and byte sizes are recorded in [ARTIFACT-PROVENANCE.json](ARTIFACT-PROVENANCE.json). These identify local artifacts, not an independently confirmed upstream release or proof of unchanged bytes throughout historical runs. Exact model conversion provenance remains outstanding.
 
 Upstream links: https://github.com/ArminWylin/Basaltere and
 https://github.com/StartupHakk/OpenMonoAgent.ai.

@@ -14,9 +14,9 @@
 
 ## Missing evidence
 
-- Exact engine and model hashes and quantization provenance are not supplied. The supplied OpenMono source revision is recorded in provenance; engine executable metadata does not contain a file or product version.
+- Engine/model/profile hashes were subsequently supplied by the researcher and are recorded in [ARTIFACT-PROVENANCE.json](ARTIFACT-PROVENANCE.json). Exact quantization provenance and upstream build mapping remain unverified. The supplied OpenMono source revision is recorded in provenance; engine executable metadata does not contain a file or product version.
 - No energy/power measurements exist — no efficiency claims can be supported.
-- The four CT fixture sets needed by AG-ST are bundled. The original ST/VR/KV/PF/CP/CT harnesses remain missing; inference reproduction is partial. See REPRODUCE.md.
+- The four CT fixture sets needed by AG-ST are bundled. The original ST/VR/KV/PF/CP/CT harnesses remain missing; a new [CT replay companion](CT-REPLAY.md) supports the four archived requests. Inference reproduction is partial. See REPRODUCE.md.
 - CT08, CT09 and other gaps in the CT numbering have no summaries; the ladder is not
   contiguous.
 - No repeated hardware-level verification (e.g., ECC, thermals) was supplied.

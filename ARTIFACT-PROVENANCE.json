@@ -1,0 +1,47 @@
+{
+  "collection_date": "2026-12-18",
+  "source": "Researcher-supplied output from read-only Get-FileHash and git commands on the benchmark workstation after the 16 GB experiments. Not independently rehashed against original artifact bytes or contemporaneous benchmark logs.",
+  "artifacts": [
+    {
+      "role": "engine",
+      "filename": "basalt.exe",
+      "bytes": 166383104,
+      "sha256": "1af331f7ccbc847f6e22e2055ae6a2cf98b5ffcd7c58e65845fccbf6be757cd7"
+    },
+    {
+      "role": "model",
+      "filename": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2.basalt",
+      "bytes": 39629689176,
+      "sha256": "63e511cf0239680cb0a0472592bd7843283ecdcf965e040165191a76a84105d2"
+    },
+    {
+      "role": "expert-profile",
+      "filename": "gsq-spec8-trained-16gb.txt",
+      "bytes": 81940,
+      "sha256": "e20196a622ea42d374d2c8dd18ec96b9c0c31f2c33503b46b75fbbb03962f394"
+    }
+  ],
+  "openmono": {
+    "source_revision": "82104c51c0e7f83edfd4b329700eecacd816cd8e",
+    "license_at_revision": "GNU Affero General Public License, version 3, as reported by git show revision:LICENSE"
+  },
+  "engine_distribution": {
+    "reported": "Basaltere v2.0 Windows x64 SM86",
+    "reported_engine_version": "0.8.0",
+    "reported_engine_commit": "7e73a04154",
+    "version_metadata": "FileVersion and ProductVersion null in frozen metadata; exact mapping of hash to upstream commit unverified",
+    "license_files": [
+      {
+        "filename": "LICENSE",
+        "bytes": 1090
+      },
+      {
+        "filename": "THIRD_PARTY_LICENSES",
+        "bytes": 42556
+      }
+    ],
+    "license_contents": "Not supplied; no redistribution rights inferred."
+  },
+  "model_origin": "Exact download URL, upstream conversion inputs and quantization provenance not independently established. Filename and hash identify local bytes, not upstream origin.",
+  "redistribution": "None of these three artifacts is bundled; only fingerprints are disclosed."
+}

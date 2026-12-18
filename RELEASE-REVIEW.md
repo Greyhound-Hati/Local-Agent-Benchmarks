@@ -1,4 +1,6 @@
-# Publication review — not approved for public release
+# Publication review — historical review record
+
+**Publication update (December 18, 2026):** the researcher approved public publication of original research materials and selected MIT licensing. The workstation-reported engine/model/profile SHA-256 fingerprints are in [ARTIFACT-PROVENANCE.json](ARTIFACT-PROVENANCE.json). The new [CT replay companion](CT-REPLAY.md) independently grades the available archived requests and supports local replay; no new GPU inference was run. The review below is preserved for its evidence and reflects the status at the original review stage. See [publication notes](PUBLICATION-NOTES.md) for current scope and unresolved upstream provenance.
 
 ## PUB02 independent validation
 
