@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RA08 Remodeling Contractor Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Remodeling Contractor Manager</h1>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-view="projects">Projects</button>
+      <button class="tab" data-view="customers">Customers</button>
+      <button class="tab" data-view="packages">Packages</button>
+      <button class="tab" data-view="catalog">Catalog</button>
+      <button class="tab" data-view="report">Report</button>
+    </nav>
+  </header>
+
+  <div id="banner" class="banner hidden"></div>
+  <div id="loading" class="loading hidden">Loading…</div>
+
+  <main>
+    <!-- Projects view -->
+    <section id="view-projects" class="view">
+      <div class="panel">
+        <h2>New project</h2>
+        <form id="project-form" class="row-form">
+          <input id="proj-id" placeholder="Project ID (e.g. kitchen-remodel)" required maxlength="100">
+          <input id="proj-name" placeholder="Project name" required maxlength="200">
+          <button type="submit">Create project</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>Projects</h2>
+        <table class="data-table" id="projects-table">
+          <thead><tr><th>ID</th><th>Name</th><th>Estimates</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="panel hidden" id="project-detail">
+        <h2 id="detail-title"></h2>
+        <form id="estimate-form">
+          <h3>Catalog (inventory)</h3>
+          <table class="data-table" id="catalog-editor">
+            <thead><tr><th>SKU</th><th>Name</th><th>Available</th><th>Unit price (cents)</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="row-form">
+            <input id="new-sku" placeholder="SKU" maxlength="100">
+            <input id="new-name" placeholder="Name" maxlength="200">
+            <input id="new-available" type="number" min="0" step="1" placeholder="Available">
+            <input id="new-price" type="number" min="0" step="1" placeholder="Unit price (cents)">
+            <button type="button" id="add-catalog-row">Add row</button>
+          </div>
+
+          <h3>Requested materials</h3>
+          <table class="data-table" id="requests-editor">
+            <thead><tr><th>SKU</th><th>Quantity</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="row-form">
+            <select id="req-sku"></select>
+            <input id="req-qty" type="number" min="1" step="1" placeholder="Quantity">
+            <button type="button" id="add-request-row">Add request</button>
+          </div>
+
+          <h3>Costs (cents)</h3>
+          <div class="row-form">
+            <label>Labor <input id="labor-cents" type="number" min="0" step="1" value="0"></label>
+            <label>Overhead <input id="overhead-cents" type="number" min="0" step="1" value="0"></label>
+            <label>Discount <input id="discount-cents" type="number" min="0" step="1" value="0"></label>
+            <button type="submit">Save estimate revision</button>
+          </div>
+        </form>
+
+        <div id="ra08-panel">
+          <h3>Lifecycle &amp; customer</h3>
+          <p class="totals" id="stage-line"></p>
+          <div class="row-form">
+            <select id="stage-select"></select>
+            <button type="button" id="stage-btn">Move stage</button>
+            <select id="customer-select"></select>
+            <button type="button" id="customer-btn">Link customer</button>
+          </div>
+
+          <h3>Financial summary (latest revision)</h3>
+          <p class="totals" id="financials-line"></p>
+
+          <h3>Room-based estimate lines</h3>
+          <table class="data-table" id="lines-table">
+            <thead><tr><th>Room</th><th>Kind</th><th>Description</th><th>Qty</th><th>Unit cost</th><th>Line total</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="row-form">
+            <input id="line-room" placeholder="Room (e.g. bath)" maxlength="100">
+            <select id="line-kind"><option value="material">Material</option><option value="labor">Labor</option></select>
+            <input id="line-desc" placeholder="Description" maxlength="200">
+            <input id="line-qty" type="number" min="1" step="1" placeholder="Qty">
+            <input id="line-cost" type="number" min="0" step="1" placeholder="Unit cost (cents)">
+            <input id="line-revision" type="number" min="1" step="1" placeholder="Revision (blank = latest)">
+            <button type="button" id="line-add">Add line</button>
+            <button type="button" id="line-save">Save lines</button>
+          </div>
+
+          <h3>Change orders</h3>
+          <table class="data-table" id="change-orders-table">
+            <thead><tr><th>ID</th><th>Description</th><th>Amount</th><th>State</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="row-form">
+            <input id="co-desc" placeholder="Change description" maxlength="200">
+            <input id="co-amount" type="number" min="0" step="1" placeholder="Amount (cents)">
+            <button type="button" id="co-add">Add change order</button>
+          </div>
+
+          <div class="row-form">
+            <a id="proposal-link" href="#" target="_blank" rel="noopener">Open printable proposal</a>
+            <label>Tax rate (bps) <input id="tax-bps" type="number" min="0" max="5000" step="1" value="0"></label>
+            <button type="button" id="tax-btn">Save tax rate</button>
+          </div>
+
+          <h3>Actual costs (job costing)</h3>
+          <table class="data-table" id="expenses-table">
+            <thead><tr><th>Ref</th><th>Category</th><th>Description</th><th>Date</th><th>Amount</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="row-form">
+            <input id="exp-ref" placeholder="Transaction ref" maxlength="100">
+            <select id="exp-category">
+              <option value="materials">Materials</option>
+              <option value="labor">Labor</option>
+              <option value="subcontractors">Subcontractors</option>
+              <option value="other">Other</option>
+            </select>
+            <input id="exp-desc" placeholder="Description" maxlength="200">
+            <input id="exp-date" type="date">
+            <input id="exp-amount" type="number" min="1" step="1" placeholder="Amount (cents)">
+            <button type="button" id="exp-add">Record expense</button>
+          </div>
+
+          <h3>Customer payments</h3>
+          <table class="data-table" id="payments-table">
+            <thead><tr><th>Ref</th><th>Description</th><th>Date</th><th>Amount</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="row-form">
+            <input id="pay-ref" placeholder="Transaction ref" maxlength="100">
+            <input id="pay-desc" placeholder="Description (deposit / progress / final)" maxlength="200">
+            <input id="pay-date" type="date">
+            <input id="pay-amount" type="number" min="1" step="1" placeholder="Amount (cents)">
+            <button type="button" id="pay-add">Record payment</button>
+          </div>
+
+          <h3>Job cost report (estimated vs actual)</h3>
+          <p class="totals" id="jobcost-line"></p>
+        </div>
+
+        <h3>Revision history</h3>
+        <table class="data-table" id="revisions-table">
+          <thead><tr><th>Rev</th><th>Materials</th><th>Labor</th><th>Overhead</th><th>Discount</th><th>Total</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+
+        <div id="estimate-detail" class="hidden">
+          <h3 id="estimate-title"></h3>
+          <table class="data-table" id="estimate-items">
+            <thead><tr><th>SKU</th><th>Name</th><th>Qty</th><th>Available</th><th>Shortage</th><th>Unit price</th><th>Line total</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="estimate-totals" class="totals"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customers view -->
+    <section id="view-customers" class="view hidden">
+      <div class="panel">
+        <h2>New customer</h2>
+        <form id="customer-form" class="row-form">
+          <input id="cust-id" placeholder="Customer ID (e.g. demo-cust)" required maxlength="100">
+          <input id="cust-name" placeholder="Name" required maxlength="200">
+          <input id="cust-email" placeholder="Email" maxlength="200">
+          <button type="submit">Create customer</button>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>Customers</h2>
+        <table class="data-table" id="customers-table">
+          <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Contacts</th><th>Projects</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="panel hidden" id="customer-detail">
+        <h2 id="customer-title"></h2>
+        <table class="data-table" id="customer-contacts">
+          <thead><tr><th>Kind</th><th>Value</th><th>Note</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="customer-projects" class="muted"></p>
+        <form id="contact-form" class="row-form">
+          <select id="contact-kind"><option value="email">Email</option><option value="phone">Phone</option><option value="address">Address</option><option value="other">Other</option></select>
+          <input id="contact-value" placeholder="Value" maxlength="200">
+          <input id="contact-note" placeholder="Note (optional)" maxlength="200">
+          <button type="submit">Add contact</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Packages view -->
+    <section id="view-packages" class="view hidden">
+      <div class="panel">
+        <h2>New service package</h2>
+        <form id="package-form">
+          <div class="row-form">
+            <input id="pkg-id" placeholder="Package ID (e.g. t2s-basic)" required maxlength="100">
+            <input id="pkg-name" placeholder="Name" required maxlength="200">
+            <select id="pkg-type">
+              <option value="tub_to_shower">Tub-to-shower</option>
+              <option value="replacement_shower">Replacement shower</option>
+              <option value="replacement_bathtub">Replacement bathtub</option>
+            </select>
+            <input id="pkg-material" type="number" min="0" step="1" placeholder="Material (cents)">
+            <input id="pkg-labor" type="number" min="0" step="1" placeholder="Labor (cents)">
+          </div>
+          <table class="data-table" id="package-items">
+            <thead><tr><th>SKU</th><th>Name</th><th>Qty</th><th>Unit price (cents)</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="row-form">
+            <input id="pkg-item-sku" placeholder="SKU" maxlength="100">
+            <input id="pkg-item-name" placeholder="Name" maxlength="200">
+            <input id="pkg-item-qty" type="number" min="1" step="1" placeholder="Qty">
+            <input id="pkg-item-price" type="number" min="0" step="1" placeholder="Unit price (cents)">
+            <button type="button" id="pkg-item-add">Add item</button>
+          </div>
+          <div class="row-form"><button type="submit">Save package</button></div>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>Service packages</h2>
+        <table class="data-table" id="packages-table">
+          <thead><tr><th>ID</th><th>Name</th><th>Type</th><th>Material</th><th>Labor</th><th>Items</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Catalog view -->
+    <section id="view-catalog" class="view hidden">
+      <div class="panel">
+        <h2>Material catalog</h2>
+        <table class="data-table" id="catalog-view">
+          <thead><tr><th>SKU</th><th>Name</th><th>Available</th><th>Unit price (cents)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Report view -->
+    <section id="view-report" class="view hidden">
+      <div class="panel">
+        <h2>Portfolio report (latest estimates)</h2>
+        <table class="data-table" id="report-table">
+          <thead><tr><th>ID</th><th>Name</th><th>Rev</th><th>Materials</th><th>Labor</th><th>Overhead</th><th>Discount</th><th>Total</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="report-totals" class="totals"></p>
+        <p id="report-skipped" class="muted"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">RA08 · local loopback app · all amounts in integer cents</footer>
+  <script src="app.js"></script>
+</body>
+</html>

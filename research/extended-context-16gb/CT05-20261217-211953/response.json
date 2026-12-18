@@ -1,0 +1,43 @@
+{
+  "id": "chatcmpl-b8731392f1d640ddb85d7d53",
+  "object": "chat.completion",
+  "created": 1797563993,
+  "model": "qwen4",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"ALPHA\": \"REF-498364\",\n  \"BRAVO\": \"REF-710154\",\n  \"CHARLIE\": \"REF-848502\",\n  \"DELTA\": \"REF-844865\",\n  \"ECHO\": \"REF-828521\",\n  \"OMEGA_QUANTITY\": 26,\n  \"OMEGA_TOTAL\": 1118,\n  \"SIGMA_BUDGET\": 9250,\n  \"SIGMA_REVISION\": 2\n}",
+        "reasoning_content": "The user wants a JSON object with nine keys: ALPHA, BRAVO, CHARLIE, DELTA, ECHO (authoritative references), OMEGA_QUANTITY (combined both deliveries: 17 + 9 = 26), OMEGA_TOTAL (26 \u00d7 43 = 1118), SIGMA_BUDGET (latest revision 2: 9250), SIGMA_REVISION (2).\n\nLet me confirm the authoritative references:\n- ALPHA: REF-498364\n- BRAVO: REF-710154\n- CHARLIE: REF-848502\n- DELTA: REF-844865\n- ECHO: REF-828521\n\nOMEGA: 17 units at 43 = 731; 9 units at 43 = 387; total 26 units, 1118 dollars.\n\nSIGMA revision 2: 9250.\n\nOutput JSON only."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 181148,
+    "completion_tokens": 363,
+    "total_tokens": 181511,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 228
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 181148,
+    "prompt_ms": 61361.6,
+    "prompt_per_token_ms": 0.339,
+    "prompt_per_second": 2952.1,
+    "predicted_n": 363,
+    "predicted_ms": 5631.0,
+    "predicted_per_token_ms": 15.512,
+    "predicted_per_second": 64.5,
+    "decode_windows": 73,
+    "decode_window_tokens": 363,
+    "draft_n": 363,
+    "draft_n_accepted": 290
+  }
+}

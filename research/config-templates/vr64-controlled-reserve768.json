@@ -1,0 +1,31 @@
+{
+    "version":  2,
+    "models":  [
+                   {
+                       "model":  "<MODEL_PATH>/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2.basalt",
+                       "alias":  "qwen4",
+                       "kv":  "int8",
+                       "kv-resident":  16384,
+                       "spec":  8,
+                       "prefill":  2048,
+                       "max-context":  65536,
+                       "ple-io":  "direct",
+                       "vram-reserve-mib":  768,
+                       "vision":  "off",
+                       "grammar":  true,
+                       "suffix-draft":  0
+                   }
+               ],
+    "engine":  {
+                   "resident-experts":  true,
+                   "drafter":  "dflash2",
+                   "adapt-every":  1,
+                   "adapt-swaps":  96,
+                   "adapt-decay":  0.85,
+                   "expert-profile":  "<PROFILE_PATH>/gsq-spec8-trained-16gb.txt"
+               },
+    "server":  {
+                   "host":  "127.0.0.1",
+                   "port":  8080
+               }
+}

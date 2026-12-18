@@ -1,0 +1,21 @@
+{
+  "test": "ST02",
+  "ram_gb": 16,
+  "spec": 8,
+  "context": 65536,
+  "completed": 150,
+  "validated_pass": 113,
+  "validated_fail": 0,
+  "ungraded": 37,
+  "errors": 0,
+  "generated_tokens": 89011,
+  "prompt_tokens": 2966367,
+  "cached_tokens": 0,
+  "drafted": 84454,
+  "accepted": 67346,
+  "decode_ms": 913466.0,
+  "stop_reason": "Running",
+  "elapsed_seconds": 2916.9,
+  "weighted_decode_tps": 97.44,
+  "draft_acceptance_pct": 79.74
+}

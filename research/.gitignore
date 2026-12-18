@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+*.db-journal
+
+# Model weights and engine binaries must never be committed
+*.basalt
+*.gguf
+*.safetensors
+*.bin
+*.exe
+
+# Local secrets and machine-specific configuration
+.env
+config.local.json
+*.db
+!application/ra13_legacy_fixture.db
+!independent-grading/ra13_legacy_fixture.db
+*.db-wal
+*.db-shm
+.openmono/
+.env.*
+!.env.example

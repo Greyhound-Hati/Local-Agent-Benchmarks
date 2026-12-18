@@ -1,0 +1,43 @@
+{
+  "id": "chatcmpl-7808c146d7d346b9a4dc22d6",
+  "object": "chat.completion",
+  "created": 1797563619,
+  "model": "qwen4",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"ALPHA\": \"REF-192847\",\n  \"BRAVO\": \"REF-260439\",\n  \"CHARLIE\": \"REF-985037\",\n  \"DELTA\": \"REF-612833\",\n  \"ECHO\": \"REF-791443\",\n  \"OMEGA_QUANTITY\": 26,\n  \"OMEGA_TOTAL\": 1118,\n  \"SIGMA_BUDGET\": 9250,\n  \"SIGMA_REVISION\": 2\n}",
+        "reasoning_content": "The task: return JSON with nine keys. ALPHA, BRAVO, CHARLIE, DELTA, ECHO should be the authoritative references. OMEGA_QUANTITY = 17 + 9 = 26. OMEGA_TOTAL = 26 * 43 = 1118. SIGMA_BUDGET = 9250 (revision 2). SIGMA_REVISION = 2.\n\nLet me double check the authoritative references:\n- ALPHA: REF-192847\n- BRAVO: REF-260439\n- CHARLIE: REF-985037\n- DELTA: REF-612833\n- ECHO: REF-791443\n\nOMEGA: 17 units at 43 = 731; 9 units at 43 = 387; total 1118. Quantity 26.\n\nSIGMA revision 2: 9250."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 90269,
+    "completion_tokens": 355,
+    "total_tokens": 90624,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 220
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 90269,
+    "prompt_ms": 29256.5,
+    "prompt_per_token_ms": 0.324,
+    "prompt_per_second": 3085.4,
+    "predicted_n": 355,
+    "predicted_ms": 4684.1,
+    "predicted_per_token_ms": 13.195,
+    "predicted_per_second": 75.8,
+    "decode_windows": 73,
+    "decode_window_tokens": 355,
+    "draft_n": 330,
+    "draft_n_accepted": 284
+  }
+}
