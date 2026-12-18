@@ -22,6 +22,7 @@ From a CSV quoting utility to a runnable local web application with historical e
 - [Complete research tree](research/)
 - [Methodology](research/METHODOLOGY.md)
 - [Reproduction guide](research/REPRODUCE.md)
+- [New CT replay and offline grading companion](CT-REPLAY.md)
 - [Benchmark runners](research/scripts/)
 - [Application and tests](research/application/)
 - [Operating instructions](research/application/OPENMONO.md)
