@@ -4,6 +4,14 @@ Private research staging — 16 GB baseline, December 2026.
 
 A collaborative experiment led by Jesse Walden, using a local AI agent to study long-context retrieval, sustained tool use, session recovery, and independently graded software development on consumer hardware. ChatGPT assisted with experiment design, validation, analysis and publication preparation; OpenMono with the local Qwen model performed the application development tasks.
 
+## Proof of work: a working application
+
+[**Application case study — remodeling contractor management**](APPLICATION-SHOWCASE.md)
+
+From a CSV quoting utility to a runnable local web application with historical estimates, customer management, change orders, job costing, payments and portfolio reporting. See the actual workstation screenshot, milestone-by-milestone development, independent grader results, and a reproduced before/after frontend defect repair.
+
+[![Actual browser screenshot of the synthetic project dashboard](application-showcase-projects.webp)](APPLICATION-SHOWCASE.md)
+
 ## Browse the research source
 
 - [Complete research tree](research/)
