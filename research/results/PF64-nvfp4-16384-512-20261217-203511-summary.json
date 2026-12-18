@@ -1,0 +1,47 @@
+[
+  {
+    "prefill_chunk": 16384,
+    "kv": "nvfp4",
+    "reserve": 512,
+    "workload": "12k",
+    "runs": 3,
+    "passed": 3,
+    "failed": 0,
+    "ungraded": 0,
+    "weighted_decode_tps": 87.22,
+    "mean_prefill_tps": 2266.57,
+    "mean_seconds": 6.27,
+    "minimum_free_ram_mib": 5365,
+    "acceptance_pct": 84.91
+  },
+  {
+    "prefill_chunk": 16384,
+    "kv": "nvfp4",
+    "reserve": 512,
+    "workload": "reasoning",
+    "runs": 3,
+    "passed": 0,
+    "failed": 0,
+    "ungraded": 3,
+    "weighted_decode_tps": 105.21,
+    "mean_prefill_tps": 625.67,
+    "mean_seconds": 20.32,
+    "minimum_free_ram_mib": 3138,
+    "acceptance_pct": 78.57
+  },
+  {
+    "prefill_chunk": 16384,
+    "kv": "nvfp4",
+    "reserve": 512,
+    "workload": "59k",
+    "runs": 3,
+    "passed": 3,
+    "failed": 0,
+    "ungraded": 0,
+    "weighted_decode_tps": 83.96,
+    "mean_prefill_tps": 2986.43,
+    "mean_seconds": 23.02,
+    "minimum_free_ram_mib": 4915,
+    "acceptance_pct": 82.42
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "test": "CT06",
+  "records": 3850,
+  "physical_ram_gb": 16,
+  "configured_context": 262144,
+  "kv": "nvfp4",
+  "spec": 8,
+  "prefill": 8192,
+  "usage": {
+    "prompt_tokens": 240744,
+    "completion_tokens": 377,
+    "total_tokens": 241121,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 262
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 240744,
+    "prompt_ms": 81175.5,
+    "prompt_per_token_ms": 0.337,
+    "prompt_per_second": 2965.7,
+    "predicted_n": 377,
+    "predicted_ms": 5684.7,
+    "predicted_per_token_ms": 15.079,
+    "predicted_per_second": 66.3,
+    "decode_windows": 84,
+    "decode_window_tokens": 377,
+    "draft_n": 359,
+    "draft_n_accepted": 295
+  },
+  "correct": 9,
+  "total": 9,
+  "accuracy_pct": 100.0,
+  "valid_json": true,
+  "elapsed_seconds": 86.907,
+  "finish": "stop"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "chatcmpl-c2c327d5f67a47d29c16cfd2",
+  "object": "chat.completion",
+  "created": 1797564697,
+  "model": "qwen4",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"ALPHA\": \"REF-116256\", \"BRAVO\": \"REF-269670\", \"CHARLIE\": \"REF-166587\", \"DELTA\": \"REF-185923\", \"ECHO\": \"REF-470980\", \"OMEGA_QUANTITY\": 26, \"OMEGA_TOTAL\": 1118, \"SIGMA_BUDGET\": 9250, \"SIGMA_REVISION\": 2}",
+        "reasoning_content": "The verified registers: ALPHA REF-116256, BRAVO REF-269670, CHARLIE REF-166587, DELTA REF-185923, ECHO REF-470980.\n\nOMEGA: 17 units at 43 = 731; additional 9 units at 43 = 387. Total quantity 26, total cost 1118.\n\nSIGMA: revision 2, budget 9250.\n\nOMEGA_QUANTITY = 26, OMEGA_TOTAL = 1118."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 350517,
+    "completion_tokens": 257,
+    "total_tokens": 350774,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 142
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 350517,
+    "prompt_ms": 120231.2,
+    "prompt_per_token_ms": 0.343,
+    "prompt_per_second": 2915.4,
+    "predicted_n": 257,
+    "predicted_ms": 5331.2,
+    "predicted_per_token_ms": 20.744,
+    "predicted_per_second": 48.2,
+    "decode_windows": 58,
+    "decode_window_tokens": 257,
+    "draft_n": 258,
+    "draft_n_accepted": 201
+  }
+}

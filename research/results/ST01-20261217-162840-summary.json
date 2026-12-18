@@ -1,0 +1,17 @@
+{
+  "test": "ST01",
+  "model": "qwen4",
+  "ram_gb": 16,
+  "ram_mts": 6000,
+  "spec": 8,
+  "context": 65536,
+  "cycles": 3,
+  "agent_pass": 0,
+  "agent_fail": 0,
+  "context_pass": 0,
+  "context_fail": 0,
+  "errors": 3,
+  "minimum_free_ram_mib": 3057,
+  "stop_reason": "Three consecutive failures",
+  "elapsed_seconds": 29.55
+}

@@ -1,0 +1,22 @@
+﻿{
+    "test":  "RA13",
+    "physical_ram_gb":  16,
+    "context":  262144,
+    "kv":  "nvfp4",
+    "spec":  8,
+    "development_seconds":  1226,
+    "development_api_calls":  137,
+    "development_tool_calls":  154,
+    "development_prompt_tokens":  4600188,
+    "development_generated_tokens":  30141,
+    "new_independent_acceptance":  "20/20",
+    "correction_passes":  0,
+    "full_unit_suite":  "158/158",
+    "endurance_checks":  "11046/11046",
+    "protected_files":  "8/8",
+    "historical_ra09_acceptance":  "21/23",
+    "historical_ra09_limitation":  "Legacy migration-count assertions",
+    "requirements_delivery":  "Persistent REQUIREMENTS.md",
+    "browser_validation":  "Outstanding",
+    "production_readiness":  "Not established"
+}
