@@ -2,7 +2,7 @@
 
 **208.2 tok/s peak generation · 157.45 tok/s combined generation · 601K-token retrieval · 100/100 agent tasks at 256K context**
 
-**[Real-world agent performance](CLOUD-LOCAL-AGENT-COMPARISON.md):** A local Qwen 35B agent on the RTX 3060 Ti completed a substantive technical-analysis assignment in **6m 12s vs. 3m 53s with Claude Code (Opus 4.6)**, with consistent core findings as assessed by the supervisor. One exploratory comparison, not a formal equivalence test.
+**[Real-world agent performance](CLOUD-LOCAL-AGENT-COMPARISON.md):** On one substantive technical-analysis assignment, Claude Code (Opus 4.6) took **3m 53s**; local Qwen 35B on the RTX 3060 Ti took **6m 12s initially and 2m 52s on a follow-up run** with changed instructions. The supervisor assessed the core findings as consistent. Retrospective comparison, not a controlled equivalence test.
 
 Can a $650 desktop do useful long-running AI work? I'm testing local inference, context reliability and software development on consumer hardware.
 
