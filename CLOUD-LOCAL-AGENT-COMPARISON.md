@@ -16,6 +16,20 @@ The follow-up finished 61 seconds before the cloud run and 200 seconds before th
 
 These are retrospective observations on one repeated assignment, not matched-condition repetitions. Task instructions changed after earlier results were known; run order, prior knowledge, cache state, and time spent preparing instructions were not controlled. The quality evaluation is subjective, not independently blinded or executable. Raw run logs, private technical material and detailed task procedures are not included. No conclusion about general model superiority, causal speedup or zero operating cost follows from these timings.
 
+## Separate assignment and follow-up review (Task 7)
+
+The December 19 retrospective also reports a different, less bounded technical-analysis assignment on the local system. It is included here to show variation across workloads, not as a fourth repetition of the original comparison.
+
+| Reported metric | Task 5, local follow-up | Task 7, local |
+|---|---:|---:|
+| Elapsed time | 2m 52s | 8m 56s |
+| Tool calls | 15 | 61 |
+| Cumulative tokens (prompt + completion, rounded) | 242K | 1,670K |
+
+A subsequent supervisory review identified additional findings the local output had missed. The local agent also explicitly marked an unresolved question rather than asserting an unsupported answer. The reviewer reported no fabricated claims for these runs, but absence of identified fabrication is not a measure of completeness. The agents did not have identical tool coverage; this limited what could be verified locally. The additional review is not included in the reported local elapsed time, and no matched cloud timing for Task 7 is available.
+
+This makes the distinction between initial completion time and time to a fully reviewed result especially important. The assignments differ in scope, so the timing and token-count differences cannot establish the causal effect of any single variable. Cumulative tokens are not simultaneous context occupancy. The source is a retrospective supervisor report, not an independent scoring exercise; private technical details and raw artifacts remain unpublished.
+
 ## Original comparison
 
 A local 35B-parameter quantized model running on an RTX 3060 Ti (8 GB VRAM) and 16 GB system RAM completed a bounded technical-analysis assignment in **6m 12s**, compared with **3m 53s** for Claude Opus 4.6 through Claude Code. The retrospective supervisor judged the core findings consistent between outputs. The cloud run produced broader synthesis; the local run supplied more granular evidence. This is a qualitative assessment, not a formal equivalence test.
