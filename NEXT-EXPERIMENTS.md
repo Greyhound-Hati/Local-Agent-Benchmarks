@@ -9,6 +9,41 @@ These are proposed experiments, not completed results. Preserve the original PUB
 - Supply missing context and inference harness scripts where available; document any runs that cannot be exactly recreated.
 - Keep grader versions and synthetic fixtures identical across arms; independently record pre-correction and final acceptance results.
 
+## Stage 1.5 — untested production configuration (priority)
+
+The two published benchmark configs (VR04 and B05) both ran at 16,384 context. The production agent runs at 262,144 context. Neither benchmark tested the best-performing feature set at the production context size.
+
+| Config | Reserve | Trained profile | Adaptive swapping | Context | Conv tok/s | Struct tok/s |
+|--------|---------|----------------|-------------------|---------|-----------|-------------|
+| VR04 | 256 MiB | Yes | Yes (96 swaps, 0.85 decay) | 16K | 90.0 | 204.2 |
+| B05 | 1024 MiB | No | No | 16K | 81.3 | 182.9 |
+| Production | Unknown | Unknown | Unknown | 262K | Not measured | Not measured |
+
+**The gap:** VR04 outperforms B05 by 10–12% across all test types at 16K. The production config (`ct256-nvfp4-spec8.json`) already includes VR04's best features (trained profile + adaptive swapping) but has never been benchmarked for raw tok/s. The actual production settings differ from both benchmark configs:
+
+| Setting | VR04 (benchmark) | B05 (benchmark) | Production |
+|---------|-----------------|-----------------|------------|
+| Context | 16,384 | 16,384 | **262,144** |
+| KV type | int8 | int8 | **nvfp4** |
+| Reserve | 256 MiB | 1024 MiB | **512 MiB** |
+| Prefill | 2,048 | 2,048 | **8,192** |
+| Profile | trained | none | **trained** |
+| Adaptive | 96 swaps / 0.85 decay | none | **96 swaps / 0.85 decay** |
+
+nvfp4 KV is smaller than int8, so at 262K the KV cache may leave more room for expert cache than expected. The reserve difference (512 vs 256 vs 1024) also shifts the balance. No benchmark exists for any of these combinations.
+
+**Proposed tests (priority order):**
+
+1. **Baseline the production config.** Run `basalt-bench` against `ct256-nvfp4-spec8.json` with 3 repetitions. This gives the first-ever raw tok/s measurement at 262K with the actual settings the agent uses. Compare against VR04 (90 tok/s conv) and B05 (81 tok/s conv) at 16K.
+
+2. **Reserve sweep at 262K.** Same config, vary `vram-reserve-mib`: 256, 384, 512, 768. The benchmarks showed 256 → 1024 costs 675 expert slots. At 262K the KV cache is larger, so the reserve-vs-expert tradeoff may hit differently.
+
+3. **KV type comparison at 262K.** Same config, swap `nvfp4` for `int8`. nvfp4 saves VRAM but may have different accuracy characteristics at long context.
+
+**Why this is high priority:** Agent output quality is validated at production level (zero fabrication, full synthesis, 15 tool calls on Task 8). The prompting methodology is solved. The only remaining lever is inference throughput — and there is no measurement of it at the production context size. Any speed gain applies to every future agent task at no additional cost.
+
+**Success criteria:** (1) Establish the production tok/s baseline. (2) Determine whether reserve or KV type changes improve throughput at 262K without engine errors or OOM. (3) If a faster config is found, validate it with one agent task (Task 5 R2 repeat) to confirm quality is preserved.
+
 ## Stage 2 — hardware and cache effects
 
 | Experiment | Proposed design | Primary measures |
