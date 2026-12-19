@@ -2,6 +2,8 @@
 
 **208.2 tok/s peak generation · 157.45 tok/s combined generation · 601K-token retrieval · 100/100 agent tasks at 256K context**
 
+**[Real-world agent performance](CLOUD-LOCAL-AGENT-COMPARISON.md):** A local Qwen 35B agent on the RTX 3060 Ti completed a substantive technical-analysis assignment in **6m 12s vs. 3m 53s with Claude Code (Opus 4.6)**, with consistent core findings as assessed by the supervisor. One exploratory comparison, not a formal equivalence test.
+
 Can a $650 desktop do useful long-running AI work? I'm testing local inference, context reliability and software development on consumer hardware.
 
 **Hardware:** Ryzen 5 7500X3D · RTX 3060 Ti (8 GB VRAM) · 16 GB DDR5-6000 · Windows 11 / WSL2.  
@@ -41,7 +43,6 @@ The local Qwen agent built a remodeling contractor management application from a
 ## Beyond tokens per second
 
 - [Agent execution efficiency](AGENT-EXECUTION-EFFICIENCY.md): 99 → 28 tool calls (71.7% fewer), 2 → 0 context compressions, comparable assessed output. One paired observation; baseline timing estimated.
-- [Cloud vs. local agent](CLOUD-LOCAL-AGENT-COMPARISON.md): a substantive technical-analysis assignment with consistent core findings as assessed by the supervisor; **6m 12s locally on the RTX 3060 Ti vs. 3m 53s with Claude Code**. One exploratory comparison, not a formal equivalence test.
 - [X32-01 pre-upgrade experiment](X32-01-PRE-UPGRADE.md): 32 GB-targeted configuration tested on 16 GB physical RAM, 61% of expert weights SSD-backed at startup. Two uncached requests achieved 74.8 tok/s combined decode. Actual 32 GB comparison pending.
 - [Findings](FINDINGS.md) · [Next experiments](NEXT-EXPERIMENTS.md) · [Limitations](LIMITATIONS.md)
 
