@@ -1,61 +1,47 @@
-# Cloud vs. local agent: three reported runs
+# Cloud vs. local agent: performance and reliability across assignments
 
 December 19, 2026 · Supplemental exploratory case study
 
-## Follow-up observation (December 19, 2026)
+**A local Qwen 35B agent on an RTX 3060 Ti with 8 GB VRAM and 16 GB system RAM completed one substantial technical-analysis assignment in 2m 52s on its follow-up run, compared with 3m 53s for Claude Code (Opus 4.6).** Claude, the supervisor, assessed the follow-up as matching its own synthesis targets for that assignment. The original local run took 6m 12s.
 
-The supervisor subsequently reported another local run of the same assignment with changed task instructions. All three reported elapsed times are retained here:
+## Reported results
 
-| Run | Reported wall-clock time |
-|---|---:|
-| Claude Code (Opus 4.6) | 3m 53s |
-| Local Qwen, initial run | 6m 12s |
-| Local Qwen, follow-up run | 2m 52s |
+| Run | Assignment | Elapsed time | Tool calls | Cumulative tokens (rounded) |
+|---|---|---:|---:|---:|
+| Claude Code (Opus 4.6) | Task 5 | 3m 53s | ~12 | Not available |
+| Local Qwen, initial | Task 5 | 6m 12s | 18 | 343K |
+| Local Qwen, follow-up | Task 5 | 2m 52s | 15 | 242K |
+| Local Qwen | Task 7 | 8m 56s | 61 | 1,670K |
+| Local Qwen | Task 8 | 3m 11s | 15 | 320K |
 
-The follow-up finished 61 seconds before the cloud run and 200 seconds before the initial local run (53.8% less elapsed time than the initial local run). The supervisor assessed the core findings as consistent and judged the follow-up synthesis more complete than the original local output. The reported local model and hardware were unchanged.
+The Task 5 follow-up elapsed time was **53.8% lower than the initial local run and 26.2% lower than the cloud run**. These are comparisons of reported end-to-end run times, not inference throughput.
 
-These are retrospective observations on one repeated assignment, not matched-condition repetitions. Task instructions changed after earlier results were known; run order, prior knowledge, cache state, and time spent preparing instructions were not controlled. The quality evaluation is subjective, not independently blinded or executable. Raw run logs, private technical material and detailed task procedures are not included. No conclusion about general model superiority, causal speedup or zero operating cost follows from these timings.
+The initial local run recorded 14 API calls, 334,101 cumulative prompt tokens and 8,935 generated tokens. Neither the initial local nor the cloud run reported a context compression. Cloud API and token counts were unavailable.
 
-## Separate assignment and follow-up review (Task 7)
+## Research progression
 
-The December 19 retrospective also reports a different, less bounded technical-analysis assignment on the local system. It is included here to show variation across workloads, not as a fourth repetition of the original comparison.
+The research evolved through four stages: establishing structured task documentation, evaluating execution efficiency, assessing output synthesis, and observing performance on additional assignments. The local model and hardware were reported unchanged during the Task 5 comparison.
 
-| Reported metric | Task 5, local follow-up | Task 7, local |
-|---|---:|---:|
-| Elapsed time | 2m 52s | 8m 56s |
-| Tool calls | 15 | 61 |
-| Cumulative tokens (prompt + completion, rounded) | 242K | 1,670K |
+- **Earlier efficiency observation:** [Agent execution efficiency](AGENT-EXECUTION-EFFICIENCY.md) records 99 → 28 tool calls, 2 → 0 context compressions, and comparable assessed output. The original session's elapsed time was estimated; the later session took 4m 41s.
+- **Task 5:** Claude assessed the original local output as strong on evidence but less complete in synthesis. In the subsequent run, with revised requirements, Claude judged the synthesis targets met.
+- **Tasks 7 and 8:** The reported local elapsed times were 8m 56s and 3m 11s respectively. The newer assignment used 15 rather than 61 tool calls and approximately 320K rather than 1,670K cumulative tokens. The assignments were different, so these observations illustrate workload variation, not a controlled speedup.
 
-A subsequent supervisory review identified additional findings the local output had missed. The local agent also explicitly marked an unresolved question rather than asserting an unsupported answer. The reviewer reported no fabricated claims for these runs, but absence of identified fabrication is not a measure of completeness. The agents did not have identical tool coverage; this limited what could be verified locally. The additional review is not included in the reported local elapsed time, and no matched cloud timing for Task 7 is available.
+## Supervisor assessment: capability, completeness and tool coverage
 
-This makes the distinction between initial completion time and time to a fully reviewed result especially important. The assignments differ in scope, so the timing and token-count differences cannot establish the causal effect of any single variable. Cumulative tokens are not simultaneous context occupancy. The source is a retrospective supervisor report, not an independent scoring exercise; private technical details and raw artifacts remain unpublished.
+Claude's assessment concerns this Qwen model, this hardware configuration, this harness, and the assignments observed. The supervisor reported consistent core findings in the Task 5 comparison and assessed the follow-up synthesis as more complete than the initial local output.
 
-## Original comparison
+In Task 7, the local agent explicitly flagged an unresolved question rather than asserting an unsupported answer. Subsequent supervisory review identified additional findings. Claude attributed the unresolved verification to the sandbox's available tool coverage, rather than an observed failure of the model's reasoning ability. This distinction matters: the observed execution-environment limitation is not evidence of an inherent model capability ceiling.
 
-A local 35B-parameter quantized model running on an RTX 3060 Ti (8 GB VRAM) and 16 GB system RAM completed a bounded technical-analysis assignment in **6m 12s**, compared with **3m 53s** for Claude Opus 4.6 through Claude Code. The retrospective supervisor judged the core findings consistent between outputs. The cloud run produced broader synthesis; the local run supplied more granular evidence. This is a qualitative assessment, not a formal equivalence test.
+The supervisor reported no identified fabrication in these runs, but that does not establish complete or error-free analysis. The time spent on subsequent supervisory review is separate from the reported local run elapsed times.
 
-| Reported metric | Claude Code (Opus 4.6) | Local Qwen / OpenMono |
-|---|---:|---:|
-| Wall-clock completion | 3m 53s | 6m 12s |
-| Tool calls | ~12 | 18 |
-| API calls | Not available | 14 |
-| Cumulative prompt tokens | Not available | 334,101 |
-| Generated tokens | Not available | 8,935 |
-| Context compressions reported | 0 | 0 |
+## Conditions and limitations
 
-The local run took 139 seconds longer (approximately 60% more elapsed time). For this particular assignment, the result is interesting because the local system completed substantive work on inexpensive consumer hardware, rather than merely generating a short answer quickly.
+- Local stack: Qwen4-35B-A3B GSQ-RCO-IQ3_XXS, Basaltere v2.0, OpenMono; RTX 3060 Ti, 8 GB VRAM, 16 GB DDR5-6000 RAM; reported 262,144-token configured context.
+- Task 5 used the same bounded assignment involving previously analyzed private material. The cloud run occurred first and its output was reportedly withheld from the local agent. Instructions changed between local runs; run order, prior knowledge, cache state and time spent preparing instructions were not controlled.
+- Tasks 7 and 8 are separate assignments. No matched cloud timing exists for either. Their elapsed times and token counts cannot isolate the causal effect of changes to the task instructions.
+- The results and output-quality assessments are retrospective supervisor reports, not independent executable grading or a randomized equivalence test. Cumulative token counts span API calls and do not represent simultaneous context occupancy. Exact run-specific cache and inference settings are not independently established.
+- Private source material, task-specific procedures, raw logs and outputs remain unpublished. The qualitative assessments cannot be independently reproduced from this write-up. Comparable cloud power, cost and token measurements are unavailable.
 
-## Conditions
+These observations supplement the separately graded [working application case study](APPLICATION-SHOWCASE.md), rather than establish general model superiority or production readiness. A fresh comparison using independently graded, publishable software-development assignments would be valuable for evaluating generalization.
 
-- Local stack: Qwen4-35B-A3B GSQ-RCO-IQ3_XXS, Basaltere v2.0, OpenMono; RTX 3060 Ti, 8 GB VRAM, 16 GB DDR5-6000 RAM; reported configured context of 262,144 tokens.
-- Both agents worked on the same bounded retrospective assignment involving previously analyzed private material.
-- The cloud run occurred first. Its output was reportedly withheld from the local agent. The comparison was not planned as a blinded or randomized experiment.
-- The supervisor assessed both outputs retrospectively. Both acknowledged limits and no fabrication was reported for this particular assignment; there was no independent executable grader.
-
-## What this establishes — and what it does not
-
-This is one observational comparison of an actual agent workload, including elapsed time and tool use. It complements the separately graded [application benchmark](APPLICATION-SHOWCASE.md) and the [agent execution efficiency observation](AGENT-EXECUTION-EFFICIENCY.md).
-
-The results do not demonstrate general model parity, equal accuracy, or comparable inference hardware performance. Prior familiarity, different harnesses, differing infrastructure, and unmatched cache state can affect the comparison. The 334,101 prompt tokens are cumulative across API calls, not a single context window. Exact run-specific cache and inference settings are not independently established. Timing and tool counts are reported retrospective figures; private source material, raw logs, and outputs are not published, so readers cannot independently reproduce or validate the qualitative assessment. Cloud token usage, power and cost were not measured comparably.
-
-Research led by Jesse Walden; Claude supervised the original work and prepared the retrospective report; ChatGPT reviewed and summarized the publication evidence. No tasks were rerun for this supplement. The frozen 16 GB release is unchanged.
+Research led by Jesse Walden; Claude designed and supervised the supplemental assignments and prepared the retrospective assessment; ChatGPT reviewed and summarized the publication evidence. The frozen 16 GB release is unchanged.
