@@ -1,6 +1,22 @@
-# Cloud vs. local agent: 2 minutes 19 seconds apart
+# Cloud vs. local agent: three reported runs
 
 December 19, 2026 · Supplemental exploratory case study
+
+## Follow-up observation (December 19, 2026)
+
+The supervisor subsequently reported another local run of the same assignment with changed task instructions. All three reported elapsed times are retained here:
+
+| Run | Reported wall-clock time |
+|---|---:|
+| Claude Code (Opus 4.6) | 3m 53s |
+| Local Qwen, initial run | 6m 12s |
+| Local Qwen, follow-up run | 2m 52s |
+
+The follow-up finished 61 seconds before the cloud run and 200 seconds before the initial local run (53.8% less elapsed time than the initial local run). The supervisor assessed the core findings as consistent and judged the follow-up synthesis more complete than the original local output. The reported local model and hardware were unchanged.
+
+These are retrospective observations on one repeated assignment, not matched-condition repetitions. Task instructions changed after earlier results were known; run order, prior knowledge, cache state, and time spent preparing instructions were not controlled. The quality evaluation is subjective, not independently blinded or executable. Raw run logs, private technical material and detailed task procedures are not included. No conclusion about general model superiority, causal speedup or zero operating cost follows from these timings.
+
+## Original comparison
 
 A local 35B-parameter quantized model running on an RTX 3060 Ti (8 GB VRAM) and 16 GB system RAM completed a bounded technical-analysis assignment in **6m 12s**, compared with **3m 53s** for Claude Opus 4.6 through Claude Code. The retrospective supervisor judged the core findings consistent between outputs. The cloud run produced broader synthesis; the local run supplied more granular evidence. This is a qualitative assessment, not a formal equivalence test.
 
