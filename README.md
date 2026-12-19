@@ -1,5 +1,7 @@
 # Local Agent Benchmarks
 
+**Join the research:** [Share your benchmark results](community-results/README.md) · [Submission template](community-results/submission-template.md) · [Experimental expert profiles](profiles/README.md). Independent replications, alternate hardware and failed runs are welcome.
+
 Open research — 16 GB baseline, December 2026.
 
 A collaborative experiment led by Jesse Walden, using a local AI agent to study long-context retrieval, sustained tool use, session recovery, and independently graded software development on consumer hardware. ChatGPT assisted with experiment design, validation, analysis and publication preparation; OpenMono with the local Qwen model performed the application development tasks.
