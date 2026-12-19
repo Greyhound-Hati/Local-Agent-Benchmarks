@@ -1,6 +1,6 @@
 # Local Agent Benchmarks
 
-**Speed at a glance:** 209 tokens/s reported peak burst (researcher observation; not corroborated by the archived summaries) · 110.21 generated tokens/s highest archived workload-average decode (ungraded reasoning) · 105.83 generated tokens/s on graded retrieval (3/3) · 100/100 agent tasks at 256K context.
+**Speed at a glance:** 208.2 tokens/s reported peak structured generation · 157.45 tokens/s reported standardized weighted generation (historical session summary; underlying timing records not yet located) · 110.21 generated tokens/s highest archived workload-average decode (ungraded reasoning) · 105.83 generated tokens/s on graded retrieval (3/3) · 100/100 agent tasks at 256K context.
 
 **Join the research:** [Share your benchmark results](community-results/README.md) · [Submission template](community-results/submission-template.md) · [Experimental expert profiles](profiles/README.md). Independent replications, alternate hardware and failed runs are welcome.
 
@@ -9,6 +9,8 @@ Open research — 16 GB baseline, December 2026.
 A collaborative experiment led by Jesse Walden, using a local AI agent to study long-context retrieval, sustained tool use, session recovery, and independently graded software development on consumer hardware. ChatGPT assisted with experiment design, validation, analysis, and publication preparation. Application development tasks were performed by the local Qwen model using [OpenMonoAgent.ai](https://github.com/StartupHakk/OpenMonoAgent.ai) as the coding harness and Basaltere as the inference engine.
 
 ## Performance highlights — 8 GB VRAM / 16 GB RAM
+
+**208.2 tokens/s peak structured generation** and **157.45 tokens/s standardized weighted generation** were recorded in a December 18, 2026 research-session summary. The original timing logs for these two figures have not yet been located in the frozen archive, so they are historical reported values, not independently revalidated measurements.
 
 **110.21 generated tokens/s** — highest recorded workload-average decode throughput in the archived run summaries (three ungraded reasoning responses). **105.83 generated tokens/s** on a fully graded 12K retrieval workload (3/3 passed).
 
