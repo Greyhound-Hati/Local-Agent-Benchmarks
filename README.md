@@ -1,10 +1,28 @@
 # Local Agent Benchmarks
 
+**Speed at a glance:** 209 tokens/s reported peak burst (researcher observation; not corroborated by the archived summaries) · 110.21 generated tokens/s highest archived workload-average decode (ungraded reasoning) · 105.83 generated tokens/s on graded retrieval (3/3) · 100/100 agent tasks at 256K context.
+
 **Join the research:** [Share your benchmark results](community-results/README.md) · [Submission template](community-results/submission-template.md) · [Experimental expert profiles](profiles/README.md). Independent replications, alternate hardware and failed runs are welcome.
 
 Open research — 16 GB baseline, December 2026.
 
 A collaborative experiment led by Jesse Walden, using a local AI agent to study long-context retrieval, sustained tool use, session recovery, and independently graded software development on consumer hardware. ChatGPT assisted with experiment design, validation, analysis, and publication preparation. Application development tasks were performed by the local Qwen model using [OpenMonoAgent.ai](https://github.com/StartupHakk/OpenMonoAgent.ai) as the coding harness and Basaltere as the inference engine.
+
+## Performance highlights — 8 GB VRAM / 16 GB RAM
+
+**110.21 generated tokens/s** — highest recorded workload-average decode throughput in the archived run summaries (three ungraded reasoning responses). **105.83 generated tokens/s** on a fully graded 12K retrieval workload (3/3 passed).
+
+| Benchmark | Observed result |
+|---|---:|
+| Sustained mixed-workload decode (ST02) | 97.44 tokens/s; 113 validated passes, 37 ungraded |
+| Agent endurance at 128K (AG-ST04) | 79.74 tokens/s; 99/99 passed, context headroom stop |
+| Agent endurance at 256K (AG-ST06) | 68.78 tokens/s; 100/100 passed |
+| Uncached prompt prefill (CT03) | 3,085.4 tokens/s; 90,269 input tokens, 9/9 fields |
+| Largest successful uncached retrieval (CT11) | 601,154 input tokens; 9/9 fields |
+
+Hardware: RTX 3060 Ti (8 GB VRAM), 16 GB DDR5-6000. These are separate workloads, not simultaneous results. Decode measures generated tokens, not cached prompt tokens or total wall-clock throughput. AG-ST06 reused 99.7004% of aggregate prompt tokens. The 110.21 figure is the highest **recorded workload average** in the archived summaries, not an instantaneous peak or a claim of reasoning accuracy.
+
+Sources: [KV64 reserve 256](research/results/KV64-nvfp4-256-20261217-183927-summary.json), [KV64 reserve 512](research/results/KV64-nvfp4-512-20261217-183439-summary.json), [full results and methodology](RESULTS.md).
 
 ## Proof of work: a working application
 
