@@ -4,7 +4,7 @@
 
 Open research — 16 GB baseline, December 2026.
 
-A collaborative experiment led by Jesse Walden, using a local AI agent to study long-context retrieval, sustained tool use, session recovery, and independently graded software development on consumer hardware. ChatGPT assisted with experiment design, validation, analysis and publication preparation. [OpenMonoAgent.ai](https://github.com/StartupHakk/OpenMonoAgent.ai), powered by the local Qwen model through the Basaltere inference engine, performed the application development tasks.
+A collaborative experiment led by Jesse Walden, using a local AI agent to study long-context retrieval, sustained tool use, session recovery, and independently graded software development on consumer hardware. ChatGPT assisted with experiment design, validation, analysis, and publication preparation. Application development tasks were performed by the local Qwen model using [OpenMonoAgent.ai](https://github.com/StartupHakk/OpenMonoAgent.ai) as the coding harness and Basaltere as the inference engine.
 
 ## Proof of work: a working application
 
