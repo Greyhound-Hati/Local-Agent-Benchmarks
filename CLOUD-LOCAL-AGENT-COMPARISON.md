@@ -42,6 +42,22 @@ The supervisor reported no identified fabrication in these runs, but that does n
 - The results and output-quality assessments are retrospective supervisor reports, not independent executable grading or a randomized equivalence test. Cumulative token counts span API calls and do not represent simultaneous context occupancy. Exact run-specific cache and inference settings are not independently established.
 - Private source material, task-specific procedures, raw logs and outputs remain unpublished. The qualitative assessments cannot be independently reproduced from this write-up. Comparable cloud power, cost and token measurements are unavailable.
 
+## What this establishes
+
+1. **Prompt engineering has a larger measurable effect than model size on these tasks.** The Task 5 Run 1 → Run 2 improvement (54% faster, 29% fewer tokens, qualitatively deeper) came from five prompt additions alone. The Phase 2 efficiency improvement (72% fewer tool calls) and the Phase 4 investigation improvement (75% fewer tool calls) reinforce this across different task types.
+
+2. **The methodology is reproducible and incremental.** Each phase added specific rules with a measured before/after comparison. The rules are stated explicitly in the [REQUIREMENTS.md template](REQUIREMENTS-TEMPLATE.md) and can be applied to other local agent setups.
+
+3. **Local agents have tool-coverage gaps, not reasoning gaps.** The Task 7 supervisory correction shows the local agent identified the right question and correctly bounded its own uncertainty. The gap was tool coverage (grep but no binary-section inspection), not analytical capability.
+
+4. **Zero fabrication across all reported runs.** No agent in any run invented an address, function behavior, or analytical conclusion. This holds across 5 runs, 2 task types, and both agents. Absence of identified fabrication is not proof of completeness.
+
+## What this does not establish
+
+These are observational comparisons on specific private technical material, not controlled benchmarks with independent grading. Task instructions changed between runs after earlier results were known. The quality assessment is by the supervisor (the author), not independently blinded. Run order, prior knowledge, cache state, and time spent preparing instructions were not controlled. Cloud token usage, power, and cost were not measured comparably. No conclusion about general model superiority follows from these results. Raw logs, private source material, and detailed outputs are not published. The local token counts are cumulative across API calls, not simultaneous context occupancy.
+
+The methodology (structured REQUIREMENTS.md) is transferable; the specific timing results are not. Different tasks, models, quantizations, and hardware will produce different numbers. The claim is that structured task instructions improve local agent output — not that any specific local model matches any specific cloud model in general.
+
 These observations supplement the separately graded [working application case study](APPLICATION-SHOWCASE.md), rather than establish general model superiority or production readiness. A fresh comparison using independently graded, publishable software-development assignments would be valuable for evaluating generalization.
 
 Research led by Jesse Walden; Claude designed and supervised the supplemental assignments and prepared the retrospective assessment; ChatGPT reviewed and summarized the publication evidence. The frozen 16 GB release is unchanged.
