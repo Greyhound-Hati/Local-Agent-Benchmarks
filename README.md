@@ -1,6 +1,6 @@
 # Local Agent Benchmarks
 
-**Speed at a glance:** 208.2 tokens/s reported peak structured generation · 157.45 tokens/s reported standardized weighted generation (historical session summary; underlying timing records not yet located) · 110.21 generated tokens/s highest archived workload-average decode (ungraded reasoning) · 105.83 generated tokens/s on graded retrieval (3/3) · 100/100 agent tasks at 256K context.
+**At a glance — RTX 3060 Ti (8 GB VRAM) + 16 GB RAM:** **208.2 tokens/s reported peak generation** · **157.45 tokens/s reported weighted generation** (historical session summary; raw timing logs pending) · **601,154 uncached input tokens, 9/9 correct** · **100/100 agent tasks at 256K context**.
 
 **Join the research:** [Share your benchmark results](community-results/README.md) · [Submission template](community-results/submission-template.md) · [Experimental expert profiles](profiles/README.md). Independent replications, alternate hardware and failed runs are welcome.
 
@@ -10,21 +10,32 @@ A collaborative experiment led by Jesse Walden, using a local AI agent to study 
 
 ## Performance highlights — 8 GB VRAM / 16 GB RAM
 
-**208.2 tokens/s peak structured generation** and **157.45 tokens/s standardized weighted generation** were recorded in a December 18, 2026 research-session summary. The original timing logs for these two figures have not yet been located in the frozen archive, so they are historical reported values, not independently revalidated measurements.
+| Primary benchmark | Observed result |
+|---|---:|
+| Reported peak structured generation | **208.2 tokens/s** |
+| Reported standardized weighted generation | **157.45 tokens/s** |
+| Maximum loaded context ceiling (CT11) | **655,360 tokens** |
+| Largest validated uncached retrieval (CT11) | **601,154 input tokens; 9/9 correct** |
+| Maximum observed prompt in successful agent run (AG-ST06) | **217,369 tokens** |
+| Reliable agent endurance (AG-ST06) | **100/100 passed at 262,144 configured context** |
+| Uncached prefill (CT03) | **3,085.4 tokens/s**; 90,269 input tokens, 9/9 correct |
+| Uncached prefill at 601K (CT11) | 2,683.0 tokens/s; decode 49.8 tokens/s |
 
-**110.21 generated tokens/s** — highest recorded workload-average decode throughput in the archived run summaries (three ungraded reasoning responses). **105.83 generated tokens/s** on a fully graded 12K retrieval workload (3/3 passed).
+The first two speed figures were recorded in a December 18, 2026 research-session summary; their original timing logs have not yet been located in the frozen archive. They remain historically reported values, not independently revalidated measurements. A configured context ceiling is not a validated input length. The successful 256K agent run reached an observed maximum prompt of 217,369 tokens, not 262,144 simultaneously used tokens.
+
+### Supporting throughput measurements
 
 | Benchmark | Observed result |
 |---|---:|
+| Highest archived workload-average decode (KV64 reserve 256) | 110.21 tokens/s; three ungraded reasoning responses |
+| Graded retrieval (KV64 reserve 512, 12K) | 105.83 tokens/s; 3/3 passed |
 | Sustained mixed-workload decode (ST02) | 97.44 tokens/s; 113 validated passes, 37 ungraded |
 | Agent endurance at 128K (AG-ST04) | 79.74 tokens/s; 99/99 passed, context headroom stop |
 | Agent endurance at 256K (AG-ST06) | 68.78 tokens/s; 100/100 passed |
-| Uncached prompt prefill (CT03) | 3,085.4 tokens/s; 90,269 input tokens, 9/9 fields |
-| Largest successful uncached retrieval (CT11) | 601,154 input tokens; 9/9 fields |
 
-Hardware: RTX 3060 Ti (8 GB VRAM), 16 GB DDR5-6000. These are separate workloads, not simultaneous results. Decode measures generated tokens, not cached prompt tokens or total wall-clock throughput. AG-ST06 reused 99.7004% of aggregate prompt tokens. The 110.21 figure is the highest **recorded workload average** in the archived summaries, not an instantaneous peak or a claim of reasoning accuracy.
+Hardware: RTX 3060 Ti (8 GB VRAM), 16 GB DDR5-6000. These are separate workloads, not simultaneous results. Decode measures generated tokens, not cached prompt tokens or total wall-clock throughput. AG-ST06 reused 99.7004% of aggregate prompt tokens. The 110.21 figure is the highest recorded workload average in the archived summaries, not an instantaneous peak or a claim of reasoning accuracy.
 
-Sources: [KV64 reserve 256](research/results/KV64-nvfp4-256-20261217-183927-summary.json), [KV64 reserve 512](research/results/KV64-nvfp4-512-20261217-183439-summary.json), [full results and methodology](RESULTS.md).
+Sources: [CT11](research/results/CT11-20261217-214653-summary.json), [AG-ST06](research/results/AG-ST06-20261217-222224-summary.json), [KV64 reserve 256](research/results/KV64-nvfp4-256-20261217-183927-summary.json), [KV64 reserve 512](research/results/KV64-nvfp4-512-20261217-183439-summary.json), [full results](RESULTS.md).
 
 ## Proof of work: a working application
 
