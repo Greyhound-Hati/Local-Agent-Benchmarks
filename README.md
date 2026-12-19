@@ -2,6 +2,8 @@
 
 **At a glance — RTX 3060 Ti (8 GB VRAM) + 16 GB RAM:** **208.2 tokens/s reported peak generation** · **157.45 tokens/s reported weighted generation** (historical session summary; raw timing logs pending) · **601,154 uncached input tokens, 9/9 correct** · **100/100 agent tasks at 256K context**.
 
+**Pre-upgrade experiment:** [X32-01 — 32 GB-targeted configuration on 16 GB RAM](X32-01-PRE-UPGRADE.md). With 61% of expert weights SSD-backed at startup, two uncached requests processed 71,023 input tokens at **2,961.0 prefill tok/s** and **74.8 decode tok/s** combined. The 12K retrieval was independently verified 3/3; the 59K test recorded 9/9 (original prompt unavailable). Full expert residency was not achieved; actual 32 GB comparison is pending.
+
 **Join the research:** [Share your benchmark results](community-results/README.md) · [Submission template](community-results/submission-template.md) · [Experimental expert profiles](profiles/README.md). Independent replications, alternate hardware and failed runs are welcome.
 
 Open research — 16 GB baseline, December 2026.
