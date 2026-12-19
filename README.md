@@ -4,6 +4,8 @@
 
 **Pre-upgrade experiment:** [X32-01 — 32 GB-targeted configuration on 16 GB RAM](X32-01-PRE-UPGRADE.md). With 61% of expert weights SSD-backed at startup, two uncached requests processed 71,023 input tokens at **2,961.0 prefill tok/s** and **74.8 decode tok/s** combined. The 12K retrieval was independently verified 3/3; the 59K test recorded 9/9 (original prompt unavailable). Full expert residency was not achieved; actual 32 GB comparison is pending.
 
+**New — agent execution efficiency:** [Beyond tokens per second](AGENT-EXECUTION-EFFICIENCY.md). In a preliminary paired observation, modified task instructions reduced reported tool calls from **99 to 28 (71.7% fewer)** and context compressions from **2 to 0**. Completion took 4m 41s versus an estimated 18–22m; both outputs received comparable qualitative assessments. Single run per condition, not an independently graded or controlled timing benchmark.
+
 **Join the research:** [Share your benchmark results](community-results/README.md) · [Submission template](community-results/submission-template.md) · [Experimental expert profiles](profiles/README.md). Independent replications, alternate hardware and failed runs are welcome.
 
 Open research — 16 GB baseline, December 2026.
