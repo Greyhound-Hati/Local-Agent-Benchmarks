@@ -41,6 +41,7 @@ The local Qwen agent built a remodeling contractor management application from a
 ## Beyond tokens per second
 
 - [Agent execution efficiency](AGENT-EXECUTION-EFFICIENCY.md): 99 → 28 tool calls (71.7% fewer), 2 → 0 context compressions, comparable assessed output. One paired observation; baseline timing estimated.
+- [Cloud vs. local agent](CLOUD-LOCAL-AGENT-COMPARISON.md): a substantive technical-analysis assignment with consistent core findings as assessed by the supervisor; **6m 12s locally on the RTX 3060 Ti vs. 3m 53s with Claude Code**. One exploratory comparison, not a formal equivalence test.
 - [X32-01 pre-upgrade experiment](X32-01-PRE-UPGRADE.md): 32 GB-targeted configuration tested on 16 GB physical RAM, 61% of expert weights SSD-backed at startup. Two uncached requests achieved 74.8 tok/s combined decode. Actual 32 GB comparison pending.
 - [Findings](FINDINGS.md) · [Next experiments](NEXT-EXPERIMENTS.md) · [Limitations](LIMITATIONS.md)
 
