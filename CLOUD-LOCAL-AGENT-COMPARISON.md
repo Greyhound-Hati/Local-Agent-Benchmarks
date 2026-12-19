@@ -1,0 +1,31 @@
+# Cloud vs. local agent: 2 minutes 19 seconds apart
+
+December 19, 2026 · Supplemental exploratory case study
+
+A local 35B-parameter quantized model running on an RTX 3060 Ti (8 GB VRAM) and 16 GB system RAM completed a bounded technical-analysis assignment in **6m 12s**, compared with **3m 53s** for Claude Opus 4.6 through Claude Code. The retrospective supervisor judged the core findings consistent between outputs. The cloud run produced broader synthesis; the local run supplied more granular evidence. This is a qualitative assessment, not a formal equivalence test.
+
+| Reported metric | Claude Code (Opus 4.6) | Local Qwen / OpenMono |
+|---|---:|---:|
+| Wall-clock completion | 3m 53s | 6m 12s |
+| Tool calls | ~12 | 18 |
+| API calls | Not available | 14 |
+| Cumulative prompt tokens | Not available | 334,101 |
+| Generated tokens | Not available | 8,935 |
+| Context compressions reported | 0 | 0 |
+
+The local run took 139 seconds longer (approximately 60% more elapsed time). For this particular assignment, the result is interesting because the local system completed substantive work on inexpensive consumer hardware, rather than merely generating a short answer quickly.
+
+## Conditions
+
+- Local stack: Qwen4-35B-A3B GSQ-RCO-IQ3_XXS, Basaltere v2.0, OpenMono; RTX 3060 Ti, 8 GB VRAM, 16 GB DDR5-6000 RAM; reported configured context of 262,144 tokens.
+- Both agents worked on the same bounded retrospective assignment involving previously analyzed private material.
+- The cloud run occurred first. Its output was reportedly withheld from the local agent. The comparison was not planned as a blinded or randomized experiment.
+- The supervisor assessed both outputs retrospectively. Both acknowledged limits and no fabrication was reported for this particular assignment; there was no independent executable grader.
+
+## What this establishes — and what it does not
+
+This is one observational comparison of an actual agent workload, including elapsed time and tool use. It complements the separately graded [application benchmark](APPLICATION-SHOWCASE.md) and the [agent execution efficiency observation](AGENT-EXECUTION-EFFICIENCY.md).
+
+The results do not demonstrate general model parity, equal accuracy, or comparable inference hardware performance. Prior familiarity, different harnesses, differing infrastructure, and unmatched cache state can affect the comparison. The 334,101 prompt tokens are cumulative across API calls, not a single context window. Exact run-specific cache and inference settings are not independently established. Timing and tool counts are reported retrospective figures; private source material, raw logs, and outputs are not published, so readers cannot independently reproduce or validate the qualitative assessment. Cloud token usage, power and cost were not measured comparably.
+
+Research led by Jesse Walden; Claude supervised the original work and prepared the retrospective report; ChatGPT reviewed and summarized the publication evidence. No tasks were rerun for this supplement. The frozen 16 GB release is unchanged.
